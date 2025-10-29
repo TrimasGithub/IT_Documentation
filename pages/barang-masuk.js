@@ -18,6 +18,9 @@ export default function BarangMasuk() {
     remark: "",
   });
 
+  // State untuk PPN toggle
+  const [isPpnEnabled, setIsPpnEnabled] = useState(true);
+
   useEffect(() => {
     async function fetchData() {
       const [barangRes, supplierRes] = await Promise.all([
@@ -54,10 +57,12 @@ export default function BarangMasuk() {
     harga_satuan: parseFloat(form.harga_satuan) || 0,
     harga_total:
       (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0),
-    ppn_11:
-      (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0) * 0.11,
-    total_dengan_ppn:
-      (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0) * 1.11,
+    ppn_11: isPpnEnabled
+      ? (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0) * 0.11
+      : 0,
+    total_dengan_ppn: isPpnEnabled
+      ? (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0) * 1.11
+      : (parseInt(form.qty) || 0) * (parseFloat(form.harga_satuan) || 0),
     barangId: parseInt(form.nama_barang),
     supplierId:
       form.supplier === "lainnya" && form.supplier_lainnya.trim() !== ""
@@ -87,6 +92,7 @@ export default function BarangMasuk() {
           harga_satuan: "",
           remark: "",
         });
+        setIsPpnEnabled(true); // Reset PPN ke aktif
       } else {
         alert("Gagal menyimpan data");
       }
@@ -96,11 +102,60 @@ export default function BarangMasuk() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-16">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-16 transition-colors duration-300">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+          {/* Header Navigation */}
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+                Barang Masuk - Single Entry
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-2">
+                Input satu barang per form
+              </p>
+            </div>
+            <Link
+              href="/barang-masuk-bulk"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              Bulk Entry →
+            </Link>
+          </div>
+
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-8 transition-colors duration-300">
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* PPN Toggle */}
+              <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <div className="flex items-center space-x-3">
+                  <label className="flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={isPpnEnabled}
+                      onChange={(e) => setIsPpnEnabled(e.target.checked)}
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                    />
+                    <span className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                      Kenakan PPN 11%
+                    </span>
+                  </label>
+                  <div
+                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                      isPpnEnabled
+                        ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300"
+                        : "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300"
+                    }`}
+                  >
+                    {isPpnEnabled ? "PPN AKTIF" : "TANPA PPN"}
+                  </div>
+                </div>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
+                  {isPpnEnabled
+                    ? "Barang akan dikenakan PPN 11%"
+                    : "Barang akan disimpan tanpa PPN"}
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <Input
                   name="pr_no"
@@ -110,14 +165,14 @@ export default function BarangMasuk() {
                 />
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">
                     GL ACC
                   </label>
                   <select
                     name="gl_acc"
                     value={form.gl_acc}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
                     required
                   >
                     <option value="">Pilih GL ACC</option>
@@ -179,10 +234,10 @@ export default function BarangMasuk() {
 
                 {/* Display calculated total price */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">
                     Total Harga (Rp)
                   </label>
-                  <div className="w-full border border-gray-300 rounded px-3 py-2 bg-gray-50 text-gray-600">
+                  <div className="w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors duration-300">
                     {new Intl.NumberFormat("id-ID", {
                       style: "currency",
                       currency: "IDR",
@@ -198,27 +253,37 @@ export default function BarangMasuk() {
               {/* PPN and Total dengan PPN - full width row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    PPN 11% (Rp)
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">
+                    {isPpnEnabled ? "PPN 11% (Rp)" : "PPN (Tidak Dikenakan)"}
                   </label>
-                  <div className="w-full border border-gray-300 rounded px-3 py-2 bg-yellow-50 text-yellow-800">
-                    {new Intl.NumberFormat("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                      minimumFractionDigits: 0,
-                    }).format(
-                      (parseFloat(form.qty) || 0) *
-                        (parseFloat(form.harga_satuan) || 0) *
-                        0.11
-                    )}
+                  <div
+                    className={`w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 transition-colors duration-300 ${
+                      isPpnEnabled
+                        ? "bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300"
+                        : "bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-500"
+                    }`}
+                  >
+                    {isPpnEnabled
+                      ? new Intl.NumberFormat("id-ID", {
+                          style: "currency",
+                          currency: "IDR",
+                          minimumFractionDigits: 0,
+                        }).format(
+                          (parseFloat(form.qty) || 0) *
+                            (parseFloat(form.harga_satuan) || 0) *
+                            0.11
+                        )
+                      : "Rp 0"}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Total dengan PPN (Rp)
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">
+                    {isPpnEnabled
+                      ? "Total dengan PPN (Rp)"
+                      : "Total Harga (Rp)"}
                   </label>
-                  <div className="w-full border border-gray-300 rounded px-3 py-2 bg-green-50 text-green-800 font-semibold">
+                  <div className="w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-300 font-semibold transition-colors duration-300">
                     {new Intl.NumberFormat("id-ID", {
                       style: "currency",
                       currency: "IDR",
@@ -226,7 +291,7 @@ export default function BarangMasuk() {
                     }).format(
                       (parseFloat(form.qty) || 0) *
                         (parseFloat(form.harga_satuan) || 0) *
-                        1.11
+                        (isPpnEnabled ? 1.11 : 1)
                     )}
                   </div>
                 </div>
@@ -256,18 +321,12 @@ export default function BarangMasuk() {
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg transition-colors font-medium mt-6"
+                className="w-full bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white py-3 px-6 rounded-lg transition-colors font-medium mt-6"
               >
                 Simpan Data
               </button>
             </form>
           </div>
-        </div>
-      </div>
-
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3">
-        <div className="text-center">
-          <p className="text-gray-500 text-sm">© 2025 Made by finnn16</p>
         </div>
       </div>
     </div>
@@ -279,7 +338,7 @@ function Input({ name, label, type = "text", value, onChange, step }) {
     <div>
       <label
         htmlFor={name}
-        className="block text-sm font-medium text-gray-700 mb-1"
+        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300"
       >
         {label}
       </label>
@@ -290,7 +349,7 @@ function Input({ name, label, type = "text", value, onChange, step }) {
         step={step}
         value={value}
         onChange={onChange}
-        className="w-full border border-gray-300 rounded px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+        className="w-full border border-gray-300 dark:border-gray-600 rounded px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300"
         required
       />
     </div>

@@ -24,7 +24,7 @@ export default async function handler(req, res) {
       // Mulai transaction untuk memastikan konsistensi data
       const result = await prisma.$transaction(async (prisma) => {
         // 1. Buat record barang keluar
-        const barangKeluar = await prisma.barangKeluar.create({
+        const barangKeluar = await prisma.barangkeluar.create({
           data: {
             barangId: parseInt(barangId),
             qty: parseInt(qty),
@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       res.status(500).json({ error: "Gagal menambahkan barang keluar" });
     }
   } else if (req.method === "GET") {
-    const data = await prisma.barangKeluar.findMany({
+    const data = await prisma.barangkeluar.findMany({
       include: {
         barang: true,
       },

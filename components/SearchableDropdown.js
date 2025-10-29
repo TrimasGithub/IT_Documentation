@@ -98,7 +98,7 @@ export default function SearchableDropdown({
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors duration-200">
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 transition-colors duration-200">
         {label}
       </label>
 
@@ -106,13 +106,15 @@ export default function SearchableDropdown({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full border border-gray-300 rounded-lg px-3 py-2 text-left bg-white transition-all duration-200 ease-in-out hover:border-blue-400 hover:shadow-md focus:ring-2 focus:ring-blue-200 focus:border-blue-500 flex items-center justify-between ${
-          !value ? "text-gray-400" : "text-gray-900"
+        className={`w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-left bg-white dark:bg-gray-700 transition-all duration-200 ease-in-out hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 focus:border-blue-500 flex items-center justify-between ${
+          !value
+            ? "text-gray-400 dark:text-gray-500"
+            : "text-gray-900 dark:text-gray-100"
         }`}
       >
         <span className="truncate">{getDisplayText()}</span>
         <svg
-          className={`w-4 h-4 transition-transform duration-200 ${
+          className={`w-4 h-4 transition-transform duration-200 text-gray-500 dark:text-gray-400 ${
             isOpen ? "rotate-180" : ""
           }`}
           fill="none"
@@ -130,9 +132,9 @@ export default function SearchableDropdown({
 
       {/* Dropdown menu */}
       {isOpen && (
-        <div className="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-enhanced max-h-60 overflow-hidden transition-all duration-200">
+        <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-enhanced max-h-60 overflow-hidden transition-all duration-200">
           {/* Search input */}
-          <div className="p-2 border-b border-gray-200">
+          <div className="p-2 border-b border-gray-200 dark:border-gray-600">
             <input
               ref={searchInputRef}
               type="text"
@@ -140,14 +142,14 @@ export default function SearchableDropdown({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg transition-all duration-200 hover:border-blue-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-500 text-sm"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 transition-all duration-200 hover:border-blue-400 dark:hover:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 focus:border-blue-500 text-sm"
             />
           </div>
 
           {/* Options list */}
           <div className="max-h-48 overflow-y-auto">
             {filteredOptions.length === 0 && searchTerm ? (
-              <div className="px-3 py-2 text-gray-500 text-sm transition-colors duration-200">
+              <div className="px-3 py-2 text-gray-500 dark:text-gray-400 text-sm transition-colors duration-200">
                 Tidak ditemukan hasil untuk "{searchTerm}"
               </div>
             ) : (
@@ -158,10 +160,10 @@ export default function SearchableDropdown({
                   onClick={() =>
                     handleOptionClick({ id: "", nama: placeholder })
                   }
-                  className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 hover:shadow-sm text-sm ${
+                  className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 dark:hover:bg-blue-900/50 hover:shadow-sm text-sm ${
                     !value
-                      ? "bg-blue-50 text-blue-600 shadow-sm"
-                      : "text-gray-900"
+                      ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 shadow-sm"
+                      : "text-gray-900 dark:text-gray-100"
                   }`}
                 >
                   {placeholder}
@@ -173,10 +175,10 @@ export default function SearchableDropdown({
                     key={option.id}
                     type="button"
                     onClick={() => handleOptionClick(option)}
-                    className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 hover:shadow-sm text-sm ${
+                    className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 dark:hover:bg-blue-900/50 hover:shadow-sm text-sm ${
                       value?.toString() === option.id?.toString()
-                        ? "bg-blue-50 text-blue-600 shadow-sm"
-                        : "text-gray-900"
+                        ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 shadow-sm"
+                        : "text-gray-900 dark:text-gray-100"
                     }`}
                   >
                     <div className="flex justify-between items-center">
@@ -185,8 +187,8 @@ export default function SearchableDropdown({
                         <span
                           className={`text-xs px-2 py-1 rounded-full ${
                             option.qty <= option.stok_minimum
-                              ? "bg-red-100 text-red-600"
-                              : "bg-green-100 text-green-600"
+                              ? "bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400"
+                              : "bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400"
                           }`}
                         >
                           Stok: {option.qty}
@@ -201,10 +203,10 @@ export default function SearchableDropdown({
                   <button
                     type="button"
                     onClick={handleCustomOptionClick}
-                    className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 hover:shadow-sm text-sm border-t border-gray-200 ${
+                    className={`w-full text-left px-3 py-2 transition-all duration-200 ease-in-out hover:bg-blue-50 dark:hover:bg-blue-900/50 hover:shadow-sm text-sm border-t border-gray-200 dark:border-gray-600 ${
                       value === customOptionValue
-                        ? "bg-blue-50 text-blue-600 shadow-sm"
-                        : "text-gray-900"
+                        ? "bg-blue-50 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 shadow-sm"
+                        : "text-gray-900 dark:text-gray-100"
                     }`}
                   >
                     {customOptionText}

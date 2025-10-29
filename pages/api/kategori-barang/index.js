@@ -4,7 +4,7 @@ const prisma = new PrismaClient();
 export default async function handler(req, res) {
   if (req.method === "GET") {
     try {
-      const kategori = await prisma.kategoriBarang.findMany({
+      const kategori = await prisma.kategoribarang.findMany({
         orderBy: { nama: "asc" },
       });
       res.status(200).json(kategori);

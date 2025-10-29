@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       });
 
       // Buat log perubahan dengan keterangan yang lebih detail
-      await prisma.barangLog.create({
+      await prisma.baranglog.create({
         data: {
           barangId: parseInt(id),
           jenis: qtyDifference > 0 ? "masuk" : "keluar",
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
     try {
       const barang = await prisma.barang.findUnique({
         where: { id: parseInt(id) },
-        include: { kategori: true },
+        include: { kategoribarang: true },
       });
 
       if (!barang) {
@@ -90,9 +90,9 @@ export default async function handler(req, res) {
       const barangWithTransactions = await prisma.barang.findUnique({
         where: { id: parseInt(id) },
         include: {
-          barangMasuk: true,
-          barangKeluar: true,
-          log: true,
+          barangmasuk: true,
+          barangkeluar: true,
+          baranglog: true,
         },
       });
 
@@ -102,9 +102,9 @@ export default async function handler(req, res) {
 
       // If there are transactions, prevent deletion
       if (
-        barangWithTransactions.barangMasuk.length > 0 ||
-        barangWithTransactions.barangKeluar.length > 0 ||
-        barangWithTransactions.log.length > 0
+        barangWithTransactions.barangmasuk.length > 0 ||
+        barangWithTransactions.barangkeluar.length > 0 ||
+        barangWithTransactions.baranglog.length > 0
       ) {
         return res.status(400).json({
           error: "Tidak dapat menghapus barang yang sudah memiliki transaksi",

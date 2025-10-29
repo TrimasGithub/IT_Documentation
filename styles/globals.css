@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark Mode Styles */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Custom Scrollbar Styles - Hidden Scrollbar */
+.sidebar-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none; /* WebKit browsers (Chrome, Safari, Edge) */
+}
+
 /* Enhanced Hover Effects */
 @layer components {
   /* Button hover enhancements */
@@ -10,7 +30,7 @@
   }
 
   .btn-primary:hover {
-    @apply bg-blue-700 shadow-lg scale-105 shadow-blue-200;
+    @apply bg-blue-700 shadow-lg scale-105 shadow-blue-200 dark:shadow-blue-800;
   }
 
   .btn-secondary {
@@ -18,7 +38,7 @@
   }
 
   .btn-secondary:hover {
-    @apply bg-gray-600 shadow-lg scale-105 shadow-gray-200;
+    @apply bg-gray-600 shadow-lg scale-105 shadow-gray-200 dark:shadow-gray-700;
   }
 
   .btn-success {
@@ -26,7 +46,7 @@
   }
 
   .btn-success:hover {
-    @apply bg-green-700 shadow-lg scale-105 shadow-green-200;
+    @apply bg-green-700 shadow-lg scale-105 shadow-green-200 dark:shadow-green-800;
   }
 
   .btn-danger {
@@ -34,7 +54,7 @@
   }
 
   .btn-danger:hover {
-    @apply bg-red-700 shadow-lg scale-105 shadow-red-200;
+    @apply bg-red-700 shadow-lg scale-105 shadow-red-200 dark:shadow-red-800;
   }
 
   /* Card hover enhancements */

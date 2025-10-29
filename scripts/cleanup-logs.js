@@ -7,7 +7,7 @@ async function cleanupDuplicateLogs() {
 
     // Hapus semua log yang bukan adjustment manual
     // (log yang tidak mengandung "Adjustment manual" dalam keterangan)
-    const deletedCount = await prisma.barangLog.deleteMany({
+    const deletedCount = await prisma.baranglog.deleteMany({
       where: {
         NOT: {
           keterangan: {
@@ -20,7 +20,7 @@ async function cleanupDuplicateLogs() {
     console.log(`Berhasil menghapus ${deletedCount.count} log duplikat`);
 
     // Tampilkan log yang tersisa
-    const remainingLogs = await prisma.barangLog.findMany({
+    const remainingLogs = await prisma.baranglog.findMany({
       include: { barang: true },
       orderBy: { tanggal: "desc" },
     });

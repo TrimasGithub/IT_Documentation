@@ -7,70 +7,156 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Supplier {
-  id            Int            @id @default(autoincrement())
-  nama          String
-  barangMasuk   BarangMasuk[]
+model DaftarKomputer {
+  id                BigInt                 @id @default(autoincrement()) @map("id") @db.UnsignedBigInt
+  namaUser          String                 @map("nama_user") @db.VarChar(255)
+  ipKomputer        String?                @map("ip_komputer") @db.VarChar(45)
+  bagian            String?                @map("bagian") @db.VarChar(150)
+  kataSandiPc       String?                @map("kata_sandi_pc") @db.VarChar(255)
+  email             String?                @map("email") @db.VarChar(255)
+  emailInduk        String?                @map("email_induk") @db.VarChar(255)
+  kataSandiEmail    String?                @map("kata_sandi_email") @db.VarChar(255)
+  namaHost          String?                @map("nama_host") @db.VarChar(255)
+  merkModel         String?                @map("merk_model") @db.VarChar(255)
+  nomorSeri         String?                @map("nomor_seri") @db.VarChar(255)
+  sistemOperasi     String?                @map("sistem_operasi") @db.VarChar(100)
+  lokasi            String?                @map("lokasi") @db.VarChar(255)
+  status            daftar_komputer_status @default(aktif) @map("status")
+  tanggalDitugaskan DateTime?              @map("tanggal_ditugaskan") @db.Date
+  catatan           String?                @map("catatan") @db.Text
+  dibuatPada        DateTime               @default(now()) @map("dibuat_pada") @db.Timestamp(0)
+  diupdatePada      DateTime               @default(now()) @updatedAt @map("diupdate_pada") @db.Timestamp(0)
+
+  @@index([email], map: "idx_email")
+  @@index([emailInduk], map: "idx_email_induk")
+  @@index([ipKomputer], map: "idx_ip_komputer")
+  @@map("daftar_komputer")
 }
 
-model Barang {
-  id             Int             @id @default(autoincrement())
-  nama           String          @unique
-  qty            Int             @default(0)
-  stok_minimum  Int             @default(3)
-  kategori       KategoriBarang  @relation(fields: [kategoriId], references: [id])
+model asset {
+  id                   Int      @id @default(autoincrement())
+  barangId             Int      @unique(map: "Asset_barangId_key")
+  no_asset             String   @unique(map: "Asset_no_asset_key")
+  tanggal_pembelian    DateTime
+  harga_beli           Decimal  @db.Decimal(15, 2)
+  harga_beli_ppn       Decimal? @db.Decimal(15, 2)
+  umur_ekonomis_bulan  Int
+  metode_depresiasi    String   @default("straight_line")
+  nilai_residu         Decimal  @default(0.00) @db.Decimal(15, 2)
+  status_asset         String   @default("aktif")
+  lokasi               String?
+  pic_penanggung_jawab String?
+  created_at           DateTime @default(now())
+  updated_at           DateTime
+  barang               barang   @relation(fields: [barangId], references: [id], onDelete: Cascade, map: "Asset_barangId_fkey")
+}
+
+model barang {
+  id             Int            @id @default(autoincrement())
+  nama           String
+  qty            Int            @default(0)
+  stok_minimum   Int            @default(3)
   kategoriId     Int
-  barangMasuk    BarangMasuk[]
-  barangKeluar   BarangKeluar[]
-  log            BarangLog[]
+  is_asset       Boolean        @default(false)
+  asset          asset?
+  kategoribarang kategoribarang @relation(fields: [kategoriId], references: [id], map: "Barang_kategoriId_fkey")
+  barangkeluar   barangkeluar[]
+  baranglog      baranglog[]
+  barangmasuk    barangmasuk[]
+
+  @@index([kategoriId], map: "Barang_kategoriId_fkey")
 }
 
-
-model BarangMasuk {
-  id           Int       @id @default(autoincrement())
-  barang       Barang    @relation(fields: [barangId], references: [id])
-  barangId     Int
-  supplier     Supplier  @relation(fields: [supplierId], references: [id])
-  supplierId   Int
-  pr_no        String
-  tanggal_pr   DateTime  @default(now())
-  gl_acc       String
-  cost_center  String    @default("HRD_TMSB")
-  requester    String
-  qty          Int
-  harga_satuan Decimal?  @default(0) @db.Decimal(15,2)
-  harga_total  Decimal?  @default(0) @db.Decimal(15,2)
-  ppn_11       Decimal?  @default(0) @db.Decimal(15,2)
-  total_dengan_ppn Decimal? @default(0) @db.Decimal(15,2)
-  remark       String?
-  created_at   DateTime  @default(now())
-}
-
-model BarangKeluar {
-  id             Int       @id @default(autoincrement())
-  barang         Barang    @relation(fields: [barangId], references: [id])
+model barangkeluar {
+  id             Int      @id @default(autoincrement())
   barangId       Int
-  tanggal        DateTime  @default(now())
+  tanggal        DateTime @default(now())
   qty            Int
-  status         Boolean   // 0 = sementara, 1 = pakai
+  status         Boolean
   keterangan     String?
-  kondisi_barang Boolean   // 0 = bekas, 1 = baru
-  created_at     DateTime  @default(now())
+  kondisi_barang Boolean
+  created_at     DateTime @default(now())
+  barang         barang   @relation(fields: [barangId], references: [id], map: "BarangKeluar_barangId_fkey")
+
+  @@index([barangId], map: "BarangKeluar_barangId_fkey")
 }
 
-model BarangLog {
-  id         Int       @id @default(autoincrement())
-  barang     Barang    @relation(fields: [barangId], references: [id])
+model baranglog {
+  id         Int      @id @default(autoincrement())
   barangId   Int
-  jenis      String    // masuk / keluar
+  jenis      String
   qty        Int
   keterangan String?
-  tanggal    DateTime  @default(now())
-  created_at DateTime  @default(now())
+  tanggal    DateTime @default(now())
+  created_at DateTime @default(now())
+  barang     barang   @relation(fields: [barangId], references: [id], map: "BarangLog_barangId_fkey")
+
+  @@index([barangId], map: "BarangLog_barangId_fkey")
 }
 
-model KategoriBarang {
-  id      Int      @id @default(autoincrement())
-  nama    String   @unique
-  barang  Barang[]
+model barangmasuk {
+  id               Int      @id @default(autoincrement())
+  barangId         Int
+  supplierId       Int
+  pr_no            String
+  tanggal_pr       DateTime @default(now())
+  gl_acc           String
+  cost_center      String   @default("HRD_TMSB")
+  requester        String
+  qty              Int
+  harga_satuan     Decimal? @default(0.00) @db.Decimal(15, 2)
+  harga_total      Decimal? @default(0.00) @db.Decimal(15, 2)
+  ppn_11           Decimal? @default(0.00) @db.Decimal(15, 2)
+  total_dengan_ppn Decimal? @default(0.00) @db.Decimal(15, 2)
+  remark           String?
+  created_at       DateTime @default(now())
+  barang           barang   @relation(fields: [barangId], references: [id], map: "BarangMasuk_barangId_fkey")
+  supplier         supplier @relation(fields: [supplierId], references: [id], map: "BarangMasuk_supplierId_fkey")
+
+  @@index([barangId], map: "BarangMasuk_barangId_fkey")
+  @@index([supplierId], map: "BarangMasuk_supplierId_fkey")
+}
+
+model computer {
+  id             Int      @id @default(autoincrement())
+  nama_user      String
+  ip_komputer    String
+  bagian         String?
+  password_pc    String?
+  email          String?
+  parent_email   String?
+  password_email String?
+  created_at     DateTime @default(now())
+  updated_at     DateTime
+}
+
+model kategoribarang {
+  id     Int      @id @default(autoincrement())
+  nama   String   @unique(map: "KategoriBarang_nama_key")
+  barang barang[]
+}
+
+model supplier {
+  id          Int           @id @default(autoincrement())
+  nama        String
+  barangmasuk barangmasuk[]
+}
+
+enum daftar_komputer_status {
+  aktif
+  nonaktif
+  pensiun
+  perbaikan
+}
+
+// DokumentasiPassword: store alamat, username, password
+model DokumentasiPassword {
+  id        String   @id @db.VarChar(50)
+  alamat    String   @db.VarChar(255)
+  username  String?  @db.VarChar(255)
+  password  String?  @db.VarChar(255)
+  createdAt DateTime @default(now())
+  updatedAt DateTime?
+
+  @@map("dokumentasi_password")
 }

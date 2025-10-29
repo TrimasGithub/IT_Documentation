@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     try {
       const barang = await prisma.barang.findMany({
-        include: { kategori: true },
+        include: { kategoribarang: true },
         orderBy: { nama: "asc" },
       });
       res.status(200).json(barang);

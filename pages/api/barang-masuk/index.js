@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       // Gunakan transaction untuk memastikan konsistensi data
       const result = await prisma.$transaction(async (prisma) => {
         // Tambahkan ke barang_masuk
-        const barangMasuk = await prisma.barangMasuk.create({
+        const barangMasuk = await prisma.barangmasuk.create({
           data: {
             pr_no,
             gl_acc,

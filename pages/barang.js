@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import PropTypes from "prop-types";
 
 export default function FormBarang() {
   const [form, setForm] = useState({
@@ -24,54 +25,74 @@ export default function FormBarang() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const barangData = {
+      nama: form.nama,
+      stok_minimum: parseInt(form.stok_minimum),
+      kategoriId: parseInt(form.kategoriId),
+      is_asset: false, // Selalu false untuk barang biasa
+    };
+
     const res = await fetch("/api/barang", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nama: form.nama,
-        stok_minimum: parseInt(form.stok_minimum),
-        kategoriId: parseInt(form.kategoriId),
-      }),
+      body: JSON.stringify(barangData),
     });
 
     if (res.ok) {
       alert("Barang berhasil ditambahkan");
       setForm({ nama: "", stok_minimum: 3, kategoriId: "" });
     } else {
-      alert("Gagal menambahkan barang");
+      const error = await res.json();
+      alert(`Gagal menambahkan barang: ${error.message}`);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="max-w-xl mx-auto bg-white p-8 shadow-enhanced rounded-lg transition-all duration-300 hover:shadow-xl">
-        <h1 className="text-2xl font-semibold mb-6 text-center text-gray-800 transition-colors duration-200">
-          Tambah Barang Baru
-        </h1>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12 transition-colors duration-300">
+      <div className="max-w-xl mx-auto bg-white dark:bg-gray-800 p-8 shadow-enhanced rounded-lg transition-all duration-300 hover:shadow-xl border border-gray-200 dark:border-gray-700">
+        <div className="mb-6">
+          <h1 className="text-2xl font-semibold text-center text-gray-800 dark:text-gray-200 transition-colors duration-200">
+            Tambah Barang Baru
+          </h1>
+          <p className="text-center text-gray-600 dark:text-gray-400 mt-2">
+            Untuk barang inventory biasa (bukan asset)
+          </p>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-6">
           <Input
             name="nama"
             label="Nama Barang"
             value={form.nama}
             onChange={handleChange}
+            required
+            placeholder="Contoh: Mouse Wireless, Keyboard, USB Cable"
           />
+
           <Input
             name="stok_minimum"
             label="Stok Minimum"
             type="number"
             value={form.stok_minimum}
             onChange={handleChange}
+            required
+            placeholder="Minimal stok yang harus tersedia"
           />
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors duration-200">
-              Kategori
+            <label
+              htmlFor="kategoriId"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 transition-colors duration-200"
+            >
+              Kategori <span className="text-red-500">*</span>
             </label>
             <select
+              id="kategoriId"
               name="kategoriId"
               value={form.kategoriId}
               onChange={handleChange}
-              className="select-enhanced w-full transition-all duration-200 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 hover:border-blue-400 dark:hover:border-blue-500"
               required
             >
               <option value="">Pilih kategori</option>
@@ -85,7 +106,7 @@ export default function FormBarang() {
 
           <button
             type="submit"
-            className="btn-primary w-full py-3 px-6 text-lg font-medium transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg hover:shadow-blue-200"
+            className="btn-primary w-full py-3 px-6 text-lg font-medium transition-all duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg hover:shadow-blue-200 dark:hover:shadow-blue-900/50"
           >
             Simpan Barang
           </button>
@@ -95,20 +116,47 @@ export default function FormBarang() {
   );
 }
 
-function Input({ name, label, type = "text", value, onChange }) {
+function Input({
+  name,
+  label,
+  type = "text",
+  value,
+  onChange,
+  required = false,
+  step,
+  placeholder,
+}) {
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors duration-200">
-        {label}
+      <label
+        htmlFor={name}
+        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 transition-colors duration-200"
+      >
+        {label} {required && <span className="text-red-500">*</span>}
       </label>
       <input
+        id={name}
         name={name}
         type={type}
         value={value}
         onChange={onChange}
-        className="input-enhanced w-full transition-all duration-200 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:shadow-md"
-        required
+        step={step}
+        placeholder={placeholder}
+        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 hover:border-blue-400 dark:hover:border-blue-500"
+        required={required}
       />
     </div>
   );
 }
+
+// PropTypes for Input component
+Input.propTypes = {
+  name: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  type: PropTypes.string,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  onChange: PropTypes.func.isRequired,
+  required: PropTypes.bool,
+  step: PropTypes.string,
+  placeholder: PropTypes.string,
+};

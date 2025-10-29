@@ -18,7 +18,7 @@ export default async function handler(req, res) {
       );
 
       // Get barang masuk data for current month with price information
-      const barangMasukThisMonth = await prisma.barangMasuk.findMany({
+      const barangMasukThisMonth = await prisma.barangmasuk.findMany({
         where: {
           created_at: {
             gte: startOfMonth,

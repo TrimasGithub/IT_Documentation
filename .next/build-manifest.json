@@ -23,25 +23,15 @@
       "static/chunks/main.js",
       "static/chunks/pages/_error.js"
     ],
-    "/barang-keluar": [
+    "/dokumentasi-password": [
       "static/chunks/webpack.js",
       "static/chunks/main.js",
-      "static/chunks/pages/barang-keluar.js"
+      "static/chunks/pages/dokumentasi-password.js"
     ],
-    "/barang-masuk": [
+    "/tambah-asset": [
       "static/chunks/webpack.js",
       "static/chunks/main.js",
-      "static/chunks/pages/barang-masuk.js"
-    ],
-    "/log-transaksi": [
-      "static/chunks/webpack.js",
-      "static/chunks/main.js",
-      "static/chunks/pages/log-transaksi.js"
-    ],
-    "/supplier": [
-      "static/chunks/webpack.js",
-      "static/chunks/main.js",
-      "static/chunks/pages/supplier.js"
+      "static/chunks/pages/tambah-asset.js"
     ]
   },
   "ampFirstPages": []

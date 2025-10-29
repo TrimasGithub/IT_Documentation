@@ -4,11 +4,9 @@ const prisma = new PrismaClient();
 
 async function main() {
   try {
-    const result = await prisma.test.create({
-      data: { name: "Coba koneksi" },
-    });
-
-    console.log("Insert berhasil:", result);
+    // Simple connection test using existing Prisma client
+    await prisma.$connect();
+    console.log("Prisma connected successfully");
   } catch (error) {
     console.error("Gagal konek ke database:", error);
   } finally {

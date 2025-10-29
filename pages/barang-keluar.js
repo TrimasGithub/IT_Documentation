@@ -84,10 +84,10 @@ export default function BarangKeluar() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-16">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-16 transition-colors duration-300">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-8 transition-colors duration-300">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* Dropdown nama_barang */}
@@ -130,7 +130,7 @@ export default function BarangKeluar() {
                 <div>
                   <label
                     htmlFor="status"
-                    className="block text-sm font-medium text-gray-700 mb-1"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300"
                   >
                     Status Penggunaan
                   </label>
@@ -139,7 +139,7 @@ export default function BarangKeluar() {
                     name="status"
                     value={form.status}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-green-500 focus:border-green-500"
+                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-green-500 focus:border-green-500 transition-colors duration-300"
                     required
                   >
                     <option value="">Pilih status</option>
@@ -151,7 +151,7 @@ export default function BarangKeluar() {
                 <div>
                   <label
                     htmlFor="kondisi_barang"
-                    className="block text-sm font-medium text-gray-700 mb-1"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300"
                   >
                     Kondisi Barang
                   </label>
@@ -160,7 +160,7 @@ export default function BarangKeluar() {
                     name="kondisi_barang"
                     value={form.kondisi_barang}
                     onChange={handleChange}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-green-500 focus:border-green-500"
+                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-green-500 focus:border-green-500 transition-colors duration-300"
                     required
                   >
                     <option value="">Pilih kondisi</option>
@@ -174,7 +174,7 @@ export default function BarangKeluar() {
               <div className="mt-4">
                 <label
                   htmlFor="keterangan"
-                  className="block text-sm font-medium text-gray-700 mb-1"
+                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300"
                 >
                   Keterangan
                 </label>
@@ -184,26 +184,19 @@ export default function BarangKeluar() {
                   value={form.keterangan}
                   onChange={handleChange}
                   rows={3}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-green-500 focus:border-green-500"
+                  className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-green-500 focus:border-green-500 transition-colors duration-300"
                   placeholder="Keterangan tambahan..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg transition-colors font-medium mt-6"
+                className="w-full bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 text-white py-3 px-6 rounded-lg transition-colors font-medium mt-6"
               >
                 Simpan Data
               </button>
             </form>
           </div>
-        </div>
-      </div>
-
-      {/* Fixed Copyright */}
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3">
-        <div className="text-center">
-          <p className="text-gray-500 text-sm">© 2025 Made by finnn16</p>
         </div>
       </div>
     </div>
@@ -215,7 +208,7 @@ function Input({ name, label, type = "text", value, onChange, min, max }) {
     <div>
       <label
         htmlFor={name}
-        className="block text-sm font-medium text-gray-700 mb-1"
+        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300"
       >
         {label}
       </label>
@@ -227,7 +220,7 @@ function Input({ name, label, type = "text", value, onChange, min, max }) {
         onChange={onChange}
         min={min}
         max={max}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-green-500 focus:border-green-500"
+        className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-green-500 focus:border-green-500 transition-colors duration-300"
         required
       />
     </div>
